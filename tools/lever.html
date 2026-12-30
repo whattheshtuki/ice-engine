@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does the piston stop? · What the Shtuki?</title>
+<style>
+:root{color-scheme:dark}body{max-width:840px;margin:auto;padding:24px 6%;background:#09181d;color:#f9efdb;font:18px/1.5 Georgia,serif}
+h1{font: bold clamp(26px,4vw,40px)/1.1 system-ui,sans-serif}small,label,output,button,select{font:15px/1.35 Consolas,monospace}
+small{color:#a6ccc6}button,select{background:#17353a;color:#fce7be;border:1px solid #69797c;padding:.55em .7em;border-radius:5px;cursor:pointer}
+button:hover{background:#3e5350}button:active{transform:translateY(2px)}output{color:#ffc57e;font-weight:bold}
+.bar{display:flex;gap:12px;flex-wrap:wrap}label{display:block;margin:12px 0 4px;color:#a9c4c2}
+.bar label{flex:1}select{display:block;width:100%;margin:5px 0}input{width:100%;accent-color:#ffc57e;cursor:pointer}
+svg{width:100%;display:block}p{margin:10px 0}b{color:#8cedcf}hr{border:0;border-top:1px solid #52666b;margin:25px 0}
+</style></head><body>
+<small>WHAT THE SHTUKI? &nbsp; / &nbsp; ICE ENGINE &nbsp; / &nbsp; SIMULATION</small>
+<h1>Can you stop the ice?</h1>
+<p>Each gear lifts the same tonne. A higher setting pulls more cable for every millilitre displaced. See how much work you get before the night ends.</p>
+<div class="bar"><label>Air temperature<select id="cold"><option>−2 °C</option><option selected>−3 °C</option><option>−4 °C</option><option>−5 °C</option><option>−6 °C</option><option>−8 °C</option><option>−10 °C</option></select></label>
+<label>Time available<select id="hours"><option>6 hours</option><option selected>12 hours</option><option>24 hours</option></select></label></div>
+<label>Pressure needed to move &nbsp; <output id="setting"></output><input type="range" id="gear" min="1" max="40" step="1" value="13"></label>
+<div class="bar"><button id="sweet">Best gear</button><button id="double">26 MPa</button><button id="stuck">30 MPa</button><button id="maxload">40 MPa</button></div>
+<svg viewBox="0 0 580 230" role="img" aria-label="Shaft work for each of forty pressure settings" id="plot"></svg>
+<div aria-live="polite"><p id="readout"></p><p id="explain"></p></div>
+<small>One kilogram of water starts at its freezing point. Stroke stops at 90% ice. Shaft work includes friction and gears. The lift assumes an ideal winch. Each run is one cold stroke before thaw and reset.</small>
+<hr><h1>Skip the gears. Try a hydraulic lift.</h1>
+<p>Separate test at −10 °C, 20 MPa. The model displaces 78.1 mL in 13.48 hours. Vary the output piston area in proportion to the load, keeping pressure constant.</p>
+<label>Weight <output id="mass"></output><input id="weight" type="range" min="1" max="10" step="1" value="1"></label>
+<label>Assumed oil bypass <output id="rate"></output><input id="loss" type="range" min="0" max="6" step=".1" value="0"></label>
+<p id="ram" aria-live="polite"></p>
+<small>Ideal incompressible oil. Bypass is averaged over the whole charge. A real leak could also prevent pressure from building. These are energy equivalents only. No hardware or safety claim.</small>
+<script>
+const trials=/*TRIALS*/;
+const get=id=>document.getElementById(id);
+function draw(){
+ const i=(get('cold').selectedIndex*3+get('hours').selectedIndex)*40;
+ const data=trials.slice(i,i+40),p=+get('gear').value;
+ const peak=Math.max(...data.map(d=>d[0])),idx=data.findIndex(d=>d[0]===peak)+1;
+ const [e,v,f,a,ceiling]=data[p-1];
+ get('setting').textContent=p+' MPa';
+ let line='<g font-family="monospace" font-size="16" fill="#c9ddd6"><text x="16" y="24">Shaft work (J)</text><text x="555" y="24" text-anchor="end">Best '+idx+' MPa / '+peak.toFixed(1)+' J</text>';
+ data.forEach(([work],j)=>{
+  const h=work*137/peak,x=14+j*13.85;
+  const color=j+1===p?'#ffc57e':j+1===idx?'#87ffdc':'#508e9c';
+  line+='<rect x="'+x+'" y="'+(183-h)+'" width="10.5" height="'+(h+3)+'" fill="'+color+'"/>';
+  if(j+1===p)line+='<circle cx="'+(x+5)+'" cy="'+(174-h)+'" r="5" fill="'+color+'"/>';
+  if([1,10,20,30,40].includes(j+1))line+='<text x="'+(x+5)+'" y="211" text-anchor="middle">'+(j+1)+'</text>';
+ });
+ get('plot').innerHTML=line+'</g>';
+ get('readout').innerHTML='<b>'+e.toFixed(1)+' J</b> at the shaft · <b>'+(e/9.80665).toFixed(2)+' mm</b> lift · '+v.toFixed(2)+' mL displaced · '+(100*f).toFixed(1)+'% frozen.';
+ get('explain').textContent=e>0?'The load moved. The best of these settings needs '+idx+' MPa.':p>=ceiling?'Stalled. The equilibrium limit at this temperature is '+ceiling.toFixed(2)+' MPa. Waiting longer cannot reach the requested load.':'Too short a night. Pressure reached '+a.toFixed(2)+' MPa. Longer cooling could move this load.';
+ get('sweet').onclick=()=>{get('gear').value=idx;draw()};
+}
+function lift(){
+ const m=+get('weight').value,r=+get('loss').value;
+ const joules=20*Math.max(0,78.0997632-13.47612755*r);
+ get('mass').textContent=m+(m===1?' tonne':' tonnes');
+ get('rate').textContent=r.toFixed(1)+' mL/h';
+ get('ram').innerHTML='<b>'+(joules/(m*9.80665)).toFixed(1)+' mm</b> of ideal lift · '+joules.toFixed(0)+' J of work.';
+}
+for(const id of ['cold','hours','gear'])get(id).oninput=draw;
+for(const id of ['weight','loss'])get(id).oninput=lift;
+for(const [id,p] of [['double',26],['stuck',30],['maxload',40]])get(id).onclick=()=>{get('gear').value=p;draw()};
+draw();lift()
+</script></body></html>

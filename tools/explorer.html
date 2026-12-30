@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ice engine lab · WhatTheShtuki</title>
+<style>
+:root{color-scheme:dark;--ice:#ffce75;--dim:#e0ceb0;--rule:#624d38;--gold:#ffce75;--neg:#ff7553}*{box-sizing:border-box}
+html{background:#0d0c0b;padding:9px}
+body{margin:auto;max-width:1230px;padding:25px 4%;background:radial-gradient(ellipse at 10% 0%,#292520,#151311 70%);color:#ffefcc;font:17px/1.48 Georgia,serif;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px #43372c,0 0 0 4px #110f0b,0 0 0 5px #917251,0 0 0 6px #dfb987,inset 0 0 35px #0008}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:15px}
+small,.tag{display:block;letter-spacing:.1em;font-weight:700;font-size:13px;color:var(--ice)}
+small{color:var(--dim)}h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.045em;line-height:1.12;margin:24px 0 10px}h2{font-size:21px;letter-spacing:-.02em;margin:0 0 12px}
+p{color:var(--dim);margin:8px 0 16px}main{display:grid;grid-template-columns:minmax(246px,29%) 1fr;gap:5%;margin-top:26px}
+form{border-top:3px solid var(--ice);padding:18px 0}label{display:block;font-size:14px;color:var(--dim);margin:0 0 14px}output{float:right;color:var(--ice);font-weight:700}
+select,button{background:#2e2b27;color:#ffefcc;border:1px solid #89755c;border-radius:3px;padding:10px;width:100%;font:inherit;margin-top:5px;box-shadow:inset 0 1px #544b3c,0 2px 2px #000}
+button{color:var(--ice);cursor:pointer;font-weight:650;display:flex;justify-content:center;align-items:center;gap:9px;padding:5px}button:hover{background:#423c33}button:active{transform:translateY(3px);filter:brightness(.86)}
+
+header .tag{font:bold 17px 'Segoe Print',Georgia,serif;color:#201611;background:#efd2a1;transform:rotate(-3deg);padding:3px 15px;text-transform:none;letter-spacing:0;box-shadow:2px 4px 1px #0d0c0b}
+.keys{display:flex;gap:8px;align-items:center}.keys button{width:auto;font:14px Consolas,monospace;flex:1;gap:5px}
+small,label,td:last-child,footer{font-family:Consolas,monospace}
+h1,h2{font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.005em;text-shadow:2px 3px 1px #000}
+.big{font-family:Impact,'Arial Narrow',sans-serif;display:flex;white-space:nowrap}
+.flap{position:relative;background:linear-gradient(#34302b 49%,#211f1d 50%);border:1px solid #665748;box-shadow:0 0 0 2px #090807;min-width:.7em;text-align:center;margin:5px 2px;line-height:1.32}
+.flap:after{content:"";position:absolute;top:49%;left:0;width:100%;height:2px;background:#0b0907;box-shadow:0 1px #ad917744}
+input[type=range]{width:100%;accent-color:var(--ice);margin:10px 0 0}
+.results{border-top:3px solid #ff7553;padding-top:18px;min-width:0}
+.metrics{display:flex;gap:6%;flex-wrap:wrap;margin-bottom:9px}
+.big{font-weight:700;font-size:clamp(28px,3.5vw,45px);color:var(--ice);letter-spacing:-.04em}
+#summary{min-height:42px;font-size:15px}
+svg{display:block;width:100%;margin:2px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{border-top:1px solid var(--rule);padding:7px 0}td:last-child{text-align:right;color:var(--gold)}
+details,footer{margin-top:26px;border-top:1px solid var(--rule);padding-top:16px}summary{cursor:pointer;font-weight:650}a{color:var(--ice)}
+footer{font-size:13px;color:var(--dim)}strong{color:#fff}#wheel{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+@media(max-width:740px){main,#wheel{display:block}header{align-items:start;gap:12px}body{padding:18px 5%}.results{margin-top:10px}.metrics{gap:18px}small{font-size:10px}}
+</style></head><body>
+<header><strong style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" viewBox="0 0 46 46" style="width:41px"><rect x="1" y="1" rx="9" width="44" height="44" fill="#a62d16" stroke="#ffa864" stroke-width="2"/><path d="M11 11h.1 M11 23h.1 M11 35h.1 M23 23h.1 M35 11h.1 M35 23h.1 M35 35h.1" stroke="#ffdd9c" stroke-width="7" stroke-linecap="round"/></svg> WHAT THE SHTUKI?</strong><span class="tag">Ice Engine</span></header>
+<h1>Can freezing water pay its way?</h1>
+<p>Explore 2,304 designs under five sets of conditions. Each model has <strong>1 kg of water</strong>. All results are simulations.</p>
+<p><a href="gearbox.html">Try a single push</a> · <a href="ratchet.html">Store the lift</a></p>
+<main>
+<form onsubmit="return false">
+<label>Heat source and sink<select id="site"><option>Luleå · 2021–25</option><option>Stockholm · 2021–25</option><option>Luleå + solar gain</option><option>Daily swing · ±6 °C</option><option>Industrial cold + pumps</option></select></label>
+<label>Mechanical load<select id="kind"><option>Geared piston</option><option>Hydraulic accumulator</option><option selected>Spring</option><option>Modular bank</option></select></label>
+<label>Peak load <output id="pval"></output><input type="range" id="p" min="0" max="11" value="9"></label>
+<label>Thermal length index <output id="lval"></output><input type="range" id="l" min="0" max="5" value="0"></label>
+<label>Ice fraction at cutoff <output id="zval"></output><input type="range" id="z" min="0" max="3" value="3"></label>
+<label>Heat exchange<select id="fin"><option>Standard</option><option selected>Enhanced</option></select></label>
+<label>Standby draw <output id="idleval"></output><input type="range" id="idle" min="0" max="20" value="2"></label>
+<div class="keys"><button type="button" id="prev">Previous</button><button type="button" id="next">Next site</button></div>
+<button id="best" type="button">Best within limits</button>
+<p id="note"></p></form>
+<section class="results" aria-live="polite">
+<div class="metrics"><div><small>Net Wh / year</small><div class="big" id="net"></div></div><div><small>Mean mW</small><div class="big" id="mean"></div></div><div><small>Stroke equivalents / yr</small><div class="big" id="strokes"></div></div></div>
+<p id="summary"></p>
+<h2>How much pressure helps?</h2>
+<svg id="plot" viewBox="0 0 610 202" role="img" aria-label="Annual net electricity versus pressure at the selected settings"></svg>
+<h2>Annual energy balance</h2><table id="ledger"></table>
+</section></main>
+<details open><summary>Flywheel experiment &nbsp; / &nbsp; Can a slow push become a fast burst?</summary>
+<p>Separate fixed case at −10 °C. A geared stroke supplies 1,199 J in 13.5 hours. Compare a direct drive with a hypothetical non-spinning store that transfers 80% to the wheel just before use.</p>
+<div id="wheel"><div><label>Continuous drag <output id="dragval"></output><input type="range" id="drag" min="0" max="40" value="10"></label><label>Wait after charge <output id="delayval"></output><input type="range" id="delay" min="0" max="72" value="0"></label>
+<div class="keys"><button id="play">Run</button><button id="pause">Pause</button><button id="stop">Reset</button></div></div>
+<div><div id="pulse"></div><div style="display:flex;align-items:center;gap:12px"><span id="stage">Press Run to step through 14 hourly bins.</span></div></div></div></details>
+<details><summary>Test the automatic cover &nbsp; / &nbsp; Does moving the cover pay?</summary>
+<p>Same 36 MPa Luleå spring design throughout. The collector supplies heat when the model has displaced water and the estimated sunny surface is above 1 °C. Compare with a fixed collector on that same design. These add-ons exceed the main cost screen.</p>
+
+
+<label>Fraction of assumed sunshine <output id="sunval"></output><input id="sun" type="range" min="0" max="4" value="4"></label>
+<label>Control cost<select id="act"><option>Ideal · no losses</option><option selected>Low · 5 μW + 0.2 J/move</option><option>High · 50 μW + 1 J/move</option></select></label>
+<p id="compare" aria-live="polite"></p></details>
+<details><summary>What is included?</summary>
+<p>This is an offline lookup of Python results with an adjustable standby cost. Annual net subtracts reset, controls and incremental pumping. Unreturned stroke energy is withheld. The graph includes all loads, even outside the screen. Leaders use baseline idle draw, pressure up to 40 MPa, a cost proxy up to 350 and wear proxy up to 250. Neither proxy predicts safety or real lifetime. Negative net means leaving the engine off is better.</p>
+<p>Weather series are historical, solar gain is synthetic. Daily temperatures repeat forever in the swing scenario. Waste streams alternate every six hours and assume free cold with added pumping. Thermal length controls area and conduction, scaled down for four modules. Mechanical power is the largest simulated substep mean. The flywheel uses hourly energy inputs with constant draw down to rest and an ideal 25 s discharge. No speed-dependent drag here. No physical construction or testing.</p>
+</details>
+<footer>Simulation · Do not use as engineering specifications. Weather adapted from © <a href="https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning">SMHI</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 2021–25 hourly readings, selected and interpolated. See docs/model.md for equations, assumptions and exclusions.</footer>
+<script>
+const grid=/*RESULTS*/;
+const $=id=>document.getElementById(id),P=[2,5,8,12,16,20,24,28,32,36,40,50],L=[4,6,9,13,19,28],Z=[30,50,70,90];
+const fmt=(v,n=2)=>v.toFixed(n).replace('-','−'),str=(id,v)=>$(id).textContent=v;
+const flaps=(id,s)=>$(id).innerHTML=[...s].map(c=>c==='.'?c:'<span class="flap">'+c+'</span>').join('');
+function draw(){
+ const site=$('site').selectedIndex,k=$('kind').selectedIndex,pi=+$('p').value,li=+$('l').value,zi=+$('z').value,fin=$('fin').selectedIndex,m=+$('idle').value/2;
+ const at=i=>grid[site*2304+k*576+i*48+li*8+zi*2+fin],r=at(pi),hours=site<3?8764.8:8760,net=row=>row[0]-(m-1)*row[5],e=net(r);
+ str('pval',P[pi]+' MPa');str('lval',L[li]+' mm');str('zval',Z[zi]+'%');str('idleval',fmt(r[5]*m*1000/hours,3)+' mW');
+ flaps('net',fmt(e));flaps('mean',fmt(e/hours*1000,3));flaps('strokes',fmt(r[7],1));
+ for(const x of ['net','mean'])$(x).style.color=e<0?'var(--neg)':'var(--ice)';
+ str('note',['Measured air temperatures.','Measured air temperatures.','Assumed sunshine added to measured air.','An idealised repeating day.','Cold is free. Moving fluid costs energy.'][site]);
+ str('summary',(e>0?'Positive annual balance. ':'No net production. ')+(P[pi]<=40&&r[9]<=350&&r[10]<=250?'Inside':'Outside')+' the screening limits. Cost index '+fmt(r[9],0)+' • wear index '+fmt(r[10],0)+'.');
+ const v=P.map((_,i)=>net(at(i))),lo=Math.min(...v,0),hi=Math.max(...v,0),x=i=>74+(P[i]-2)*510/48,y=n=>20+130*(hi-n)/(hi-lo||1);
+ let svg='',label=(x,y,t,a='end')=>'<text x="'+x+'" y="'+y+'" fill="#d5c4a8" text-anchor="'+a+'" font-size="14">'+t+'</text>';
+ for(let n of [...new Set([lo,hi,0])]){svg+='<path d="M74 '+y(n)+'H584" stroke="'+(n===0?'#dfb987':'#514136')+'"/>';if(n===0||Math.abs(y(n)-y(0))>15)svg+=label(66,y(n)+5,fmt(n,1))}
+ svg+='<polyline fill="none" stroke="#ffce75" stroke-width="3" points="'+v.map((n,i)=>x(i)+','+y(n)).join(' ')+'"/>';
+ v.forEach((n,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(n)+'" r="'+(i===pi?7:3.5)+'" fill="'+(i===pi?'#ff7553':'#ffce75')+'"><title>'+P[i]+' MPa · '+fmt(n)+' Wh/year</title></circle>';if(i!==1)svg+=label(x(i),173,P[i],'middle')});
+ $('plot').innerHTML=svg+label(326,198,'Peak load (MPa)   /   net Wh per year','middle');
+ $('ledger').innerHTML=[['Returned mechanical work',r[2]],['After friction and conversion',r[3]],['Reset and switching',-r[4]],['Standby electronics',-r[5]*m],['Pumping',-r[6]],['Net electricity',e],['Peak mechanical power',r[8]]].map(([name,n],i)=>'<tr><td>'+name+'</td><td>'+fmt(n||0,i===6?3:2)+(i===6?' W':' Wh')+'</td></tr>').join('');
+}
+function best(){
+ const site=$('site').selectedIndex;let j=0,high=-Infinity;
+ grid.slice(site*2304,(site+1)*2304).forEach((r,i)=>{if(P[Math.floor(i/48)%12]<=40&&r[9]<=350&&r[10]<=250&&r[0]>high){j=i;high=r[0]}});
+ $('kind').selectedIndex=Math.floor(j/576);$('p').value=Math.floor(j/48)%12;$('l').value=Math.floor(j/8)%6;$('z').value=Math.floor(j/2)%4;$('fin').selectedIndex=j%2;$('idle').value=2;draw()
+}
+const inputs=/*CHARGE*/;let timer=null,bin=0;
+function pulse(){
+ let drag=+$('drag').value,delay=+$('delay').value,e=0;
+ for(let q of inputs)e=Math.max(0,e+q-drag*3.6);
+ e=Math.max(0,e-drag*3.6*delay);str('dragval',drag+' mW');str('delayval',delay+' h');
+ $('pulse').innerHTML='<small>Direct flywheel · ideal 25 s mean</small><strong class="big">'+fmt(e/25,1)+' W</strong> &nbsp; '+fmt(e,0)+' J left<p>Delayed transfer would give '+fmt(inputs.reduce((a,b)=>a+b,0)*.8/25,1)+' W over the same 25 seconds, assuming lossless waiting.</p>'
+}
+function shade(){
+ const [fixed,active,moves]=/*SHROUD*/;
+ const i=+$('sun').value,j=$('act').selectedIndex,net=active[i]-[0,5,50][j]*.0087648-[0,.2,1][j]*moves[i]/3600;
+ str('sunval',i*25+'%');
+ str('compare','Fixed '+fmt(fixed[i],3)+' Wh/yr  •  Automatic '+fmt(net,3)+' Wh/yr  •  Change '+fmt(net-fixed[i],3)+' Wh/yr over '+fmt(moves[i],1)+' moves/yr.');
+}
+$('sun').oninput=shade;$('act').oninput=shade;shade()
+function step(){
+ let e=0;for(let q of inputs.slice(0,bin))e=Math.max(0,e+q*1-$('drag').value*3.6);
+ str('stage','Hour '+bin+' / 14   ·   '+fmt(e,0)+' J stored before waiting');
+ if(bin>=14)pause()
+}
+function pause(){clearInterval(timer);timer=null}
+$('play').onclick=()=>{if(timer!==null)return;if(bin===14)bin=0;step();timer=setInterval(()=>{bin++;step()},450)}
+$('pause').onclick=pause;$('stop').onclick=()=>{pause();bin=0;step()};
+for(let [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{$('site').selectedIndex=($('site').selectedIndex+d+5)%5;draw()}
+$('best').onclick=best;document.querySelector('form').oninput=draw;for(let id of ['drag','delay'])$(id).oninput=()=>{pulse();step()};draw();pulse()
+</script></body></html>

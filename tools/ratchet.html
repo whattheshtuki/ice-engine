@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many freezes for one drop? · WhatTheShtuki</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff1d8;background:radial-gradient(ellipse at 30% 12%,#432d21,#191411 75%);font:16px/1.45 system-ui,sans-serif;min-height:100vh}
+main{max-width:1030px;margin:auto;padding:24px 20px}h1{font:italic 42px Georgia,serif;margin:12px 0}p{margin:5px 0 16px}header,nav,.controls,.values{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,small,label,.label{color:#f0ba7d;font:700 13px/1.45 Consolas,monospace;letter-spacing:.06em}small{display:block;color:#dcc4a6;font-weight:400;margin-top:10px;letter-spacing:.01em}
+select,button{font:600 15px system-ui;color:#fff1d8;border:1px solid #805735;border-radius:7px;background:#352920;padding:9px;cursor:pointer}
+select{display:block;margin-top:5px}button{box-shadow:0 3px #160d0a;background:linear-gradient(#984729,#692513);min-width:74px}button:active{transform:translateY(2px)}button:hover,select:hover{border-color:#ffca79}nav{margin:16px 0}
+article{background:#101f22;border:2px solid #b38150;outline:1px solid #39251e;outline-offset:-7px;border-radius:18px;padding:15px;margin:8px 0 16px;box-shadow:0 10px 18px #0004}
+section{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:12px}svg{width:100%;display:block;font:16px Consolas,monospace;fill:#ffefd2}
+.values{justify-content:space-around;border-top:1px solid #785b3d;padding:12px 0 5px;text-align:center;gap:5px}.values span{display:block;color:#8cedd2;font-size:clamp(18px,2.5vw,27px);font-weight:700}
+input{flex:1;min-width:120px;accent-color:#f7ae65}#summary{font:italic 21px/1.4 Georgia,serif;color:#ffd395}#status{color:#92e8db;min-height:2.8em}details{margin-top:16px;color:#dcc4a6}summary{cursor:pointer}a{color:#91e3db}
+@media(max-width:700px){main{padding:14px}h1{font-size:29px}section{display:block}section>svg{height:190px}.values{display:grid;grid-template-columns:1fr 1fr}nav,.controls{gap:6px}article{padding:13px}nav label{flex:1}select{width:100%}button{min-width:55px;padding:8px;font-size:13px}#status{font-size:14px}input{min-width:90px}#summary{font-size:19px}}
+</style>
+<main>
+<header><svg aria-hidden="true" viewBox="0 0 46 46" style="width:41px"><rect x="1" y="1" rx="9" width="44" height="44" fill="#a62d16" stroke="#ffa864" stroke-width="2"/><path d="M11 11h.1 M11 23h.1 M11 35h.1 M23 23h.1 M35 11h.1 M35 23h.1 M35 35h.1" stroke="#ffdd9c" stroke-width="7" stroke-linecap="round"/></svg> WHATTHESHTUKI &nbsp; / &nbsp; PAUL ASKS ASTRA</header>
+<h1>How many freezes for one drop?</h1>
+<p>A kilo of water pushes. A ratchet holds the gain through each thaw. At 70 mm the weight comes down and drives a generator.</p>
+<nav>
+<label>WEATHER<select id="city"><option>Cold example</option><option value="Lulea">Luleå</option><option>Stockholm</option></select></label>
+<label>ICE ENGINE<select id="engine"><option value="film">Film load</option><option value="middle">Middle gear</option><option value="high">High load</option></select></label>
+<label>CATCH INTERVAL<select id="pitch"><option>0.1 mm</option><option selected>1 mm</option><option>10 mm</option></select></label>
+</nav>
+<article>
+<section>
+<svg viewBox="0 0 296 290" role="img" aria-label="Schematic of the stored lift. The drum unwinds as the weight falls.">
+<defs><linearGradient id="iron" x2="0" y2="1"><stop stop-color="#866141"/><stop offset="1" stop-color="#412e22"/></linearGradient></defs>
+<path d="M24 270V12H235V270M6 270H246" stroke="#79756a" stroke-width="9" fill="none"/>
+<path d="M64 30V253M185 30V253" stroke="#4a6267" stroke-width="4"/>
+<path id="rope" stroke="#ffdab1" stroke-width="3" fill="none"/>
+<circle cx="149" cy="49" r="27" stroke="#d58d4a" stroke-width="6" fill="#252122"/>
+<path id="drum" d="M149 25V73M125 49H173M132 32L166 66M132 66L166 32" stroke="#e6b076" stroke-width="4"/>
+<circle cx="149" cy="49" r="7" fill="#ffdaa3"/>
+<path id="catch" d="M201 34L177 55 185 62" stroke="#a8f5df" stroke-width="6" fill="none"/>
+<g id="weight"><rect x="50" y="0" width="148" height="43" fill="url(#iron)" stroke="#ffbf6b" rx="5" stroke-width="2"/><text x="124" y="27" text-anchor="middle" font-weight="bold">10 tonnes</text></g>
+<path d="M211 126h9M211 191h9M211 256h9" stroke="#ffe5c6" stroke-width="3"/>
+<text x="250" y="131">70</text><text x="250" y="196">35</text><text x="250" y="261">0</text><text x="249" y="98" fill="#f5b16a">mm</text>
+</svg>
+<div><div class="label" id="phase"></div>
+<svg viewBox="0 0 580 187" role="img" aria-label="Height retained after each push. Each vertical gold spike down is a generator release."><g id="axes"></g><path id="curve" stroke="#ffc179" stroke-width="3" fill="none" stroke-linejoin="round"/><g id="flashes"></g><line id="cursor" y1="16" y2="148" stroke="#8cedd2" stroke-width="2"/><circle id="dot" r="5" fill="#8cedd2"/></svg>
+<div id="status"></div></div></section>
+<div class="values">
+<div class="label">PUSH<span id="push"></span></div><div class="label">HELD HEIGHT<span id="held"></span></div><div class="label">DROPS<span id="drops"></span></div><div class="label">ELECTRICITY<span id="wh"></span></div>
+</div>
+</article>
+<div class="controls"><button id="restart">Reset</button><button id="play">▶ Play</button><button id="next">Step +</button><input type="range" aria-label="Choose completed push" id="seek" min="0" value="0"></div>
+<small>Animation shows the sequence of events. Time and travel are exaggerated. Drag the slider to inspect a push.</small>
+<p id="summary"></p>
+<details><summary>Assumptions and sources</summary>
+<p>One kilogram of working water. The film load uses 20 MPa with the original thermal assumptions and a geared transmission. The 16 and 36 MPa alternatives also have a shorter thermal path and enhanced exchange. Ten tonnes is an energy equivalent. A smaller mass can travel farther with a different ratio.</p>
+<p>After gear losses and reserving reset work, 80% goes towards the lift. Only complete teeth hold when the piston reverses. The weight stays up without standby power. The descent transfers 72% to a generator with 74% conversion. Each release costs another 2 J. At the top we discard surplus work. There is no credit for an unfinished push.</p>
+<p>Each cold example starts at freezing, sees −10 °C for 24 hours and +8 °C for 24 hours, then starts fresh. The weather cases use hourly temperature histories. A push can end on a partial thaw. A release is an energy estimate. Power capability is untested.</p>
+<p>Model output only. No physical test. Air temperatures © <a href="https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning">SMHI</a>, 2021–25 UTC, interpolated gaps, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details>
+</main>
+<script>
+const samples=/*DATA*/{};
+const by=id=>document.getElementById(id), put=(id,v)=>by(id).textContent=v, attr=(id,k,v)=>by(id).setAttribute(k,v);
+let rows,run,idx,token=0;
+function stop(){cancelAnimationFrame(token);token=0;put('play','▶ Play')}
+function display(i,p=1){
+  const prev=i?rows[i-1]:rows[0], r=rows[i], rise=Math.min(1,p/.62), fall=r.drop?Math.max(0,(p-.65)/.35):0;
+  const ht=(prev.left+(r.top-prev.left)*rise)*(1-fall);
+  const wh=prev.wh+(r.wh-prev.wh)*fall;
+  put('held',ht.toFixed(1)+' mm');put('wh',wh.toFixed(3)+' Wh');put('drops',p===1?r.count:prev.count);
+  put('push',i+' / '+(rows.length-1));by('seek').value=i;
+  const y=213-ht*130/70;
+  attr('weight','transform','translate(0 '+y+')');attr('rope','d','M124 49 V'+y);
+  attr('drum','transform','rotate('+ht*5.25+' 149 49)');attr('catch','transform','rotate('+(fall>0&&fall<1?-25:0)+' 201 34)');
+  const x=40+530*i/(rows.length-1);attr('cursor','x1',x);attr('cursor','x2',x);attr('dot','cx',x);attr('dot','cy',148-ht*132/70);
+  put('phase',r.date||'COLD EXAMPLE   /   FRESH START EACH TIME');
+  put('status',!i?'Start with the weight at the bottom.':r.drop?'At the top. Release the weight for 1.015 Wh.':r.top>prev.left?'Caught another '+(r.top-prev.left).toFixed(1)+' mm. The piston can return.':'Too little travel to catch a tooth. No gain this time.');
+}
+function go(i){stop();idx=i;display(i)}
+function draw(){
+  stop();const cold=by('city').value==='Cold example';
+  by('engine').disabled=cold;if(cold)by('engine').value='film';
+  const key=[by('city').value,by('engine').value,parseFloat(by('pitch').value)].join('/');
+  run=samples[key];rows=[{date:cold?'':'JAN 2021   /   START',top:0,left:0,wh:0,count:0}];
+  let count=0,wh=0,d='M40 148',dots='';
+  run.forEach(([date,top,left,j],i)=>{
+    const x=40+530*(i+1)/run.length;d+=' H'+x+' V'+(148-top*132/70);
+    if(j){count++;wh+=j/3600;d+=' V148';dots+='<circle cx="'+x+'" cy="16" r="4.5" fill="#ff7754"/>'}
+    rows.push({date,top,left,wh,count,drop:j>0});
+  });
+  by('axes').innerHTML='<path d="M40 16H570 M40 82H570 M40 148H570" stroke="#405255"/><text x="5" y="22">70</text><text x="5" y="88">35</text><text x="14" y="153">0</text><text x="40" y="177">Start</text><text x="570" text-anchor="end" y="177">'+run.length+' pushes</text>';
+  attr('curve','d',d);by('flashes').innerHTML=dots;by('seek').max=run.length;
+  const first=rows.findIndex(r=>r.drop);
+  put('summary',(cold?'Twelve full pushes':'Five years of weather')+' · '+count+' '+(count===1?'drop':'drops')+' · '+wh.toFixed(2)+' Wh total. '+(first<0?'The weight never reaches the top.':'First release on push '+first+'.'));
+  go(first>1&&cold?first-1:run.length);
+}
+by('seek').oninput=()=>go(+by('seek').value);by('next').onclick=()=>go(idx===run.length?1:idx+1);by('restart').onclick=()=>go(0);
+by('play').onclick=()=>{
+  if(token){go(idx);return}
+  if(idx===run.length)idx=0;
+  put('play','Pause');let start;
+  function frame(now){
+    if(start===undefined)start=now;
+    const p=Math.min(1,(now-start)/(run.length===12?950:rows[idx+1].drop?880:115));
+    display(idx+1,p);
+    if(p===1){idx++;start=now;if(idx===run.length){stop();return}}
+    token=requestAnimationFrame(frame);
+  }
+  token=requestAnimationFrame(frame);
+};
+for(const k of ['city','engine','pitch'])by(k).onchange=draw;
+draw();
+</script></html>
