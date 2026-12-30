@@ -1,0 +1,100 @@
+{
+  "SMHI": {
+    "162860": {
+      "source_SHA256": "6a362768ecff54e960adfff994857a6616615b81fba085aa18d4bb3e18d8a156",
+      "hours": 43824,
+      "missing": 184,
+      "longest_gap_hours": 11
+    },
+    "98230": {
+      "source_SHA256": "7049f6c5584e293f1fc176f8d8333825c9ffb5ba8dfb3fe8ddbd6ea8eaed003f",
+      "hours": 43824,
+      "missing": 42,
+      "longest_gap_hours": 11
+    }
+  },
+  "Crossref": [
+    {
+      "DOI": "10.1007/s42452-018-0139-z",
+      "title": [
+        "Utilize freezing water to generate energy"
+      ],
+      "indexed": {
+        "date-parts": [
+          [
+            2025,
+            2,
+            21
+          ]
+        ],
+        "date-time": "2025-02-21T23:33:54Z",
+        "timestamp": 1740180834479,
+        "version": "3.37.3"
+      },
+      "update-to": null,
+      "updated-by": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.1016/s0196-8904(02)00052-3",
+      "title": [
+        "Prototype device for converting freezing energy into mechanical work"
+      ],
+      "indexed": {
+        "date-parts": [
+          [
+            2022,
+            4,
+            5
+          ]
+        ],
+        "date-time": "2022-04-05T19:15:55Z",
+        "timestamp": 1649186155016
+      },
+      "update-to": null,
+      "updated-by": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.1371/journal.pone.0183353",
+      "title": [
+        "Pressure in isochoric systems containing aqueous solutions at subzero Centigrade temperatures"
+      ],
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            25
+          ]
+        ],
+        "date-time": "2026-10-25T15:23:02Z",
+        "timestamp": 1792941782026,
+        "version": "4.5.0"
+      },
+      "update-to": null,
+      "updated-by": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.1016/0165-232x(90)90020-w",
+      "title": [
+        "Measurement of P-T coexistence curve for ice-water mixture"
+      ],
+      "indexed": {
+        "date-parts": [
+          [
+            2024,
+            1,
+            11
+          ]
+        ],
+        "date-time": "2024-01-11T00:01:56Z",
+        "timestamp": 1704931316012
+      },
+      "update-to": null,
+      "updated-by": null,
+      "relation": {}
+    }
+  ]
+}
