@@ -1,0 +1,36 @@
+{
+  "2003": {
+    "mean_mm": 10.583333333333334,
+    "meter_change_kWh": 130.3,
+    "meter_per_run_kWh": 21.71666666666667,
+    "kWh_per_mm": 2.051968503937008,
+    "at_design_payload_J": 284.3765055833333,
+    "paper_estimate_J": 324
+  },
+  "2015": {
+    "reported_Wh": 6.5,
+    "model_Wh": 6.478116204186542,
+    "gas_initial_L": 4.05,
+    "gas_stated_L": 3,
+    "mean_25s_W": 932.8487334028621
+  },
+  "2019": {
+    "reported_kJ": 34.9,
+    "text_kJ": 34.86161069644768,
+    "table_kJ": 34.72913260145833,
+    "mean_25s_W": 1394.4644278579071,
+    "kinetic_kJ": 37.80864197530864,
+    "deficit_percent": 7.794597015109805,
+    "ideal_speed_kmh": 67.2165511333304,
+    "P4_over_P1": 0.7777553141868637,
+    "outside_Ih_219_to_220_kJ_L": 22.14618223354688
+  },
+  "2017": {
+    "at_minus20_measured_MPa": 187,
+    "at_minus20_IAPWS_MPa": 193.70420489882562
+  },
+  "SOLO_TREC": {
+    "reported_J": 6100,
+    "Wh": 1.6944444444444444
+  }
+}

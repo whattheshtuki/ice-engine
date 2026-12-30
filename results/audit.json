@@ -1,0 +1,32 @@
+{
+  "Lulea": {
+    "positive": 853,
+    "count": 2304,
+    "max_residual_J": 5.004469130653888e-06,
+    "min_entropy_JK": 1479.3029218022364
+  },
+  "Stockholm": {
+    "positive": 303,
+    "count": 2304,
+    "max_residual_J": 2.92544427793473e-06,
+    "min_entropy_JK": 904.7215403173561
+  },
+  "Solar": {
+    "positive": 1121,
+    "count": 2304,
+    "max_residual_J": 1.2864707969129086e-05,
+    "min_entropy_JK": 3538.8773643188683
+  },
+  "Diurnal": {
+    "positive": 1937,
+    "count": 2304,
+    "max_residual_J": 3.1196686904877424e-05,
+    "min_entropy_JK": 1423.890674739515
+  },
+  "Waste": {
+    "positive": 128,
+    "count": 2304,
+    "max_residual_J": 0.00014621566515415907,
+    "min_entropy_JK": 41342.06873787792
+  }
+}

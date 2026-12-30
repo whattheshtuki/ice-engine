@@ -1,0 +1,37 @@
+{
+  "flywheel": {
+    "freeze_h": 13.476127549026977,
+    "thaw_h_rounded_up": 16,
+    "gross_J": 1561.9952643305003,
+    "charge_shaft_J": 1198.8626052789457,
+    "extracted_mL": 78.09976321652508,
+    "heat_rejected_J": 302863.98402796895,
+    "thaw_heat_J": 304425.9792922994,
+    "mean_input_mW": 24.711653191447247,
+    "ideal_25s_mean_W": 47.954504211157825,
+    "ideal_25s_triangular_peak_W": 95.90900842231565,
+    "ideal_24h_mean_W": 0.013875724598135946,
+    "instantaneous_rate_peak_W": 0.03702472725007606,
+    "buffered_80pct_25s_W": 38.36360336892626,
+    "carnot_J": 19490.192520936816,
+    "entropy_created_JK": 68.12919345090768,
+    "freezer_COP3_Wh": 28.0429614840712,
+    "min_fridge_J": 20716.518003053156,
+    "omega_rad_s_I500": 2.1898516892967392
+  },
+  "alternatives": {
+    "longest_no_work_days": 163.91666666666666,
+    "buffer_for_100uW_plus_idle_Wh": 0.74746,
+    "pv_incident_Wh_m2": 614147.9606767785,
+    "pv_1W_net_Wh": 429.9035724737449,
+    "pv_equal_area_Wh": 19348.708890634636,
+    "Saft_cell_Wh": 9.36,
+    "ten_years_USD_per_kWh": 8546.474563378446,
+    "ten_year_break_even_at_025_USD_per_kWh": 0.009861562553783848,
+    "illustrative_wax": {
+      "melt_at_20MPa_C": 13.3978,
+      "work_at_20MPa_J_kg": 2400.0,
+      "reversible_bound_J_kg": 10233.668770254135
+    }
+  }
+}
